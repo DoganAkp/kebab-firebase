@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Kebab House — Till & Stock</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section id="authScreen" class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-logo" aria-hidden="true">🥙</div>
+      <div class="display">Kebab House · Team access</div>
+      <h1 class="display">Welcome back.</h1>
+      <p>Sign in to your shop’s till, stock and sales.</p>
+      <p id="authMessage" role="status">Loading secure sign-in…</p>
+      <form id="loginForm" hidden>
+        <label for="email">Email address</label>
+        <input id="email" class="in" type="email" autocomplete="username" required>
+        <label for="password">Password</label>
+        <input id="password" class="in" type="password" autocomplete="current-password" required>
+        <button class="btn btn-red" type="submit">Sign in →</button>
+        <button class="btn btn-ghost" id="resetPassword" type="button">Forgot password?</button>
+      </form>
+      <button id="authSignout" class="btn btn-ghost" hidden>Sign out</button>
+      <p class="help-text">Accounts are set up by your shop administrator. There is no public sign-up.</p>
+    </div>
+  </section>
+  <div id="app" hidden>
+    <header>
+      <div class="wrap head-row" id="headerRow"></div>
+      <div class="wrap session"><span id="sessionLabel"></span><button data-action="logout">Sign out</button></div>
+    </header>
+    <div id="busyBanner" class="busy-banner" role="status" hidden>Saving to Firebase…</div>
+    <main class="wrap" id="view"></main>
+    <nav><div class="nav-inner" id="navRow"></div></nav>
+  </div>
+  <div id="toast" role="status"></div>
+  <noscript>This app requires JavaScript for secure sign-in.</noscript>
+  <script type="module">
+    import('./app.js').catch(() => {
+      document.getElementById('authMessage').textContent = 'Could not load the app. Open it through Firebase Hosting or a local web server and check your internet connection.';
+    });
+  </script>
+</body>
+</html>
